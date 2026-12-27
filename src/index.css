@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --color-navy: #0b1f3a;
+  --color-navy-soft: #1c3557;
+  --color-support: #4a6485;
+  --color-info: #e9eff6;
+  --color-good: #047857;
+  --color-good-tint: #e4f4ec;
+  --color-less: #2f5fa8;
+  --color-warn: #8a5300;
+  --color-warn-tint: #fff1d3;
+  --color-bad: #b42318;
+  --color-bad-tint: #fdeae7;
+  --color-page: #f3f5f8;
+  --color-line: #d8dfe8;
+  --color-control: #7b8da5;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-base text-navy antialiased;
+  }
+  h1, h2, h3 { @apply font-bold tracking-tight text-balance; }
+  :focus-visible { outline: 3px solid var(--color-less); outline-offset: 2px; }
+  .on-navy :focus-visible { outline-color: #fff; }
+  button, select, label, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  main:focus { outline: none; }
+}
+
+@layer components {
+  .field {
+    @apply h-12 w-full rounded-lg border border-control bg-white px-3 font-semibold text-navy;
+  }
+  .field[aria-invalid='true'] { @apply border-bad; box-shadow: 0 0 0 1px var(--color-bad); }
+  .figures { font-variant-numeric: tabular-nums; }
+  .pick {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 4l5 5 5-5' fill='none' stroke='%230b1f3a' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 0.7rem;
+    background-position: right 0.85rem center;
+    padding-right: 2.25rem;
+  }
+  .pick-small { background-size: 0.5rem; background-position: right 0.25rem center; padding-right: 0.8rem; }
+  .link { @apply font-semibold underline decoration-control underline-offset-4 hover:decoration-navy; }
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+}
+
+.marker { transition: left 300ms ease-out, width 300ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
